@@ -358,6 +358,36 @@ details.more[open]{padding-bottom:16px}
 .vqbar.bad{background:var(--bad)}
 .vqbar[hidden]{display:none}
 .rec #recup{font-weight:600;opacity:.9}
+
+/* ===== Hàng hoàn (06/12/2026) ===== */
+.hrcard{padding:0;overflow:hidden}
+.hrcard.stack{padding-bottom:12px}
+.hrcard.stack>*:not(.hrhead){margin:0 12px}
+.hrhead{display:flex;flex-direction:column;gap:4px;width:100%;border:0;background:transparent;padding:12px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.hrtt{display:flex;flex-wrap:wrap;gap:6px}
+.hrtt button{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);font:inherit;font-size:14px;font-weight:700;color:var(--text2);cursor:pointer}
+.hrtt button.on.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.hrtt button.on.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.hrph{display:flex;flex-wrap:wrap;gap:8px}
+.hrph button,.hrph .hrpend{width:72px;height:72px;border-radius:10px;overflow:hidden;border:0;padding:0;background:var(--track);position:relative;cursor:pointer}
+.hrph img{width:100%;height:100%;object-fit:cover;display:block}
+.hrph .hrpend i{position:absolute;left:0;right:0;bottom:0;font-size:11px;font-style:normal;background:rgba(0,0,0,.55);color:#fff;text-align:center}
+.hrph .hradd{border:1.5px dashed #C9CEC2;background:var(--field);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.hrkn .in{height:42px;flex:0 1 170px}
+.hrmlist{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--soft)}
+.hrm{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hric{width:44px;height:44px;flex:none;border-radius:10px;background:var(--tint);display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden}
+.hric img{width:100%;height:100%;object-fit:cover}
+.hrname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrmb{width:42px;height:42px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--field);display:inline-flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;text-decoration:none;color:inherit}
+.hrmb.del{background:var(--bad-bg);border-color:#F2C1BC}
+@media (max-width:520px){.hrm{flex-wrap:wrap}.hrm .grow{flex:1 1 calc(100% - 56px)}.hrmbtns{width:100%;justify-content:flex-end}}
+.hrview[hidden]{display:none}
+.hrview{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:60;display:flex;align-items:center;justify-content:center;padding:12px}
+.hrvbox{width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px}
+.hrvbox video,.hrvbox img{width:100%;max-height:78vh;object-fit:contain;background:#000;border-radius:12px}
+.hrvbox iframe{width:100%;height:min(72vh,560px);border:0;border-radius:12px;background:#000}
+.hrvnote{color:#ddd}
 </style>
 
 </head>
@@ -477,6 +507,7 @@ var ICON = {
   video: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>',
   scan: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg>',
   cam: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  ret: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M9 10H6v-3"/><path d="M6 10c1.5-2 3.5-3 6-3"/></svg>',
   up: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
   logo: '<svg width="84" height="84" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#FBF6EE"/><path d="M27 40l-3-26 22 13z M93 40l3-26-22 13z" fill="#E9A53C" stroke="#5A3E2B" stroke-width="5" stroke-linejoin="round"/><path d="M29 33l-1-12 10 6z M91 33l1-12-10 6z" fill="#F4A3A3"/><path d="M60 12l40 23v46l-40 23-40-23V35z" fill="#E9A53C" stroke="#5A3E2B" stroke-width="5" stroke-linejoin="round"/><ellipse cx="45" cy="52" rx="5" ry="6.5" fill="#5A3E2B"/><ellipse cx="75" cy="52" rx="5" ry="6.5" fill="#5A3E2B"/><circle cx="46.6" cy="49.5" r="1.8" fill="#FFF"/><circle cx="76.6" cy="49.5" r="1.8" fill="#FFF"/><path d="M56.5 60h7l-3.5 4z" fill="#E9563C"/><path d="M37 62H22M37 67l-14 4M83 62h15M83 67l14 4" stroke="#5A3E2B" stroke-width="2.6" stroke-linecap="round"/><path d="M47 75 60 69l13 6v13L60 94 47 88z" fill="#5A3E2B"/><path d="m54 81 4.5 4.5 8-9" fill="none" stroke="#FFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   logoSm: '<svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#FBF6EE"/><path d="M27 40l-3-26 22 13z M93 40l3-26-22 13z" fill="#E9A53C" stroke="#5A3E2B" stroke-width="5" stroke-linejoin="round"/><path d="M29 33l-1-12 10 6z M91 33l1-12-10 6z" fill="#F4A3A3"/><path d="M60 12l40 23v46l-40 23-40-23V35z" fill="#E9A53C" stroke="#5A3E2B" stroke-width="5" stroke-linejoin="round"/><ellipse cx="45" cy="52" rx="5" ry="6.5" fill="#5A3E2B"/><ellipse cx="75" cy="52" rx="5" ry="6.5" fill="#5A3E2B"/><circle cx="46.6" cy="49.5" r="1.8" fill="#FFF"/><circle cx="76.6" cy="49.5" r="1.8" fill="#FFF"/><path d="M56.5 60h7l-3.5 4z" fill="#E9563C"/><path d="M37 62H22M37 67l-14 4M83 62h15M83 67l14 4" stroke="#5A3E2B" stroke-width="2.6" stroke-linecap="round"/><path d="M47 75 60 69l13 6v13L60 94 47 88z" fill="#5A3E2B"/><path d="m54 81 4.5 4.5 8-9" fill="none" stroke="#FFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -572,6 +603,7 @@ function navBar(active) {
     '<div class="ngrp">Công việc</div>' +
     navFolder('fbs', ICON.box, 'Đóng hàng FBS', fbs) +
     (hhAny() ? navFolder('hh', ICON.shelf, 'Kho GOD Tầng 2', hhNavBody(), '', v === 'hh') : '') +
+    (hrAny() ? navItem(v === 'hr' || v === 'rbag', "navGo('hr')", ICON.ret, 'Hàng hoàn', S.hr && S.hr.drafts && S.hr.drafts.length ? S.hr.drafts.length : '') : '') +
     (isAdmin() ? '<div class="ngrp">Quản lý</div>' + navFolder('quanly', ICON.gear, 'Cài đặt', navItem(active === 'users', "navGo('users')", ICON.user, 'Tài khoản') +
       navItem(active === 'perms', "navGo('perms')", ICON.gear, 'Phân quyền chức năng')) : '') +
     '</div>' +
@@ -582,7 +614,7 @@ function navBar(active) {
 function nav(active) {
   var cur = (S.view === 'lot' || S.view === 'bag') && (S.lots || []).filter(function (l) { return l.lotId === S.lotId; })[0];
   if (cur && KHO_TEN[cur.kho]) S.kho = cur.kho;
-  var where = S.view === 'hh' || S.view === 'nbag' || S.view === 'dbag' || S.view === 'hbag' ? 'Kho GOD Tầng 2' : S.view === 'users' ? 'Tài khoản' : S.view === 'perms' ? 'Phân quyền' : (S.view === 'import' ? 'Tạo lô mới' : (KHO_TEN[S.kho] ? 'Đóng hàng FBS · ' + KHO_TEN[S.kho] : 'Đóng hàng FBS'));
+  var where = S.view === 'hr' || S.view === 'rbag' ? 'Hàng hoàn' : S.view === 'hh' || S.view === 'nbag' || S.view === 'dbag' || S.view === 'hbag' ? 'Kho GOD Tầng 2' : S.view === 'users' ? 'Tài khoản' : S.view === 'perms' ? 'Phân quyền' : (S.view === 'import' ? 'Tạo lô mới' : (KHO_TEN[S.kho] ? 'Đóng hàng FBS · ' + KHO_TEN[S.kho] : 'Đóng hàng FBS'));
   return '<div class="mtop"><button type="button" class="iconbtn" aria-label="Mở menu" onclick="navOpen(true)">' + ICON.menu + '</button>' +
     '<div class="mt">GM Hub<small>' + where + '</small></div>' +
     '<button type="button" class="iconbtn mfull" title="Xem toàn màn hình" aria-label="Ẩn thanh menu, xem toàn màn hình" onclick="navMin(true)">' + ICON.expand + '</button></div>' +
@@ -656,6 +688,7 @@ function go(view, arg) {
   if (view === 'import') { S.importInfo = null; S.importAsked = false; S.pickSheet = null; return viewImport(); }
   if (view === 'users') return loadUsers();
   if (view === 'perms') return loadPerms();
+  if (view === 'hr') return hrLoad();
   if (view === 'hh') { if (!hhAny()) { S.view = 'lots'; return loadLots(); } return loadHh(arg); }
 }
 
@@ -2157,16 +2190,17 @@ async function vqResync(job, total) {
   } catch (e) { return false; }   // mất mạng: lần sau hỏi lại
 }
 function vqDone(job, fileId) {
+  if (/^R/.test(job.bagId || '') && job.parts && job.parts.length) { try { HR_LOCAL[fileId] = URL.createObjectURL(new Blob(job.parts, { type: job.mime || 'video/mp4' })); } catch (e) { /* bỏ qua */ } }
   job.fileId = fileId; job.status = 'done'; job.parts = [];
   vqSave(job);
   vqTx('parts', 'readwrite', function (st) { st.delete(IDBKeyRange.bound([job.id, 0], [job.id, Infinity])); });
   var b = S.bag;
   if (b && b.job === job) {   // bao đang mở trên màn hình: gắn video ngay
     b.videoId = fileId; b.job = null;
-    if (S.view === 'nbag' || S.view === 'dbag' || S.view === 'hbag') bagRedraw(); else if (S.view === 'bag' && !editing()) viewBag(); else vqShow(job);
+    if (S.view === 'nbag' || S.view === 'dbag' || S.view === 'hbag' || S.view === 'rbag') bagRedraw(); else if (S.view === 'bag' && !editing()) viewBag(); else vqShow(job);
   }
   // bao chưa chốt: giữ bản ghi (có mã file) tới khi chốt bao, lỡ tắt app thì mở lại bao vẫn gắn được video
-  toast('Video ' + (/^D/.test(job.bagId || '') ? 'đơn ' : /^H/.test(job.bagId || '') ? 'hoàn ' : 'bao ') + (job.baoNo || '') + ' đã lưu lên Drive.');
+  toast('Video ' + (/^D/.test(job.bagId || '') ? 'đơn ' : /^[HR]/.test(job.bagId || '') ? 'hoàn ' : 'bao ') + (job.baoNo || '') + ' đã lưu lên Drive.');
 }
 
 /* Khi mở bao (số bao từ máy chủ): gắn video quay dở / đang tải của chính bao này trên máy */
@@ -2228,7 +2262,7 @@ function vqBar() {
   var j = act.sort(function (a, b) { return a.createdAt - b.createdAt; })[0];
   var bad = act.some(function (x) { return x.err; });
   el.className = 'vqbar' + (bad ? ' bad' : '');
-  el.textContent = (bad ? '⚠️ ' : '⏳ ') + 'Đang tải ' + act.length + ' video · ' + (/^D/.test(j.bagId || '') ? 'Đơn ' : /^H/.test(j.bagId || '') ? 'Hoàn ' : 'Bao ') + (j.baoNo || '…') + ' ' + pct(j.sent, j.size) + '%' +
+  el.textContent = (bad ? '⚠️ ' : '⏳ ') + 'Đang tải ' + act.length + ' video · ' + (/^D/.test(j.bagId || '') ? 'Đơn ' : /^[HR]/.test(j.bagId || '') ? 'Hoàn ' : 'Bao ') + (j.baoNo || '…') + ' ' + pct(j.sent, j.size) + '%' +
     (bad ? ' · ' + (act.filter(function (x) { return x.err; })[0].err) + ', sẽ tự thử lại' : '');
   el.hidden = false;
 }
@@ -2931,7 +2965,7 @@ function nbRedraw() {
   if ($('nbgo')) $('nbgo').innerHTML = nbBtn(b);
   if (b.bagId) store('godfbs_nb_' + b.bagId, JSON.stringify(b.lines));
 }
-function bagRedraw() { if (S.view === 'nbag') nbRedraw(); else if (S.view === 'dbag') dbRedraw(); else if (S.view === 'hbag') hbRedraw(); else if (S.view === 'bag') viewBag(); }
+function bagRedraw() { if (S.view === 'rbag') return hrRedraw(); if (S.view === 'nbag') nbRedraw(); else if (S.view === 'dbag') dbRedraw(); else if (S.view === 'hbag') hbRedraw(); else if (S.view === 'bag') viewBag(); }
 function nbStep(el, n) { var b = S.bag, s = hhSkuOf(el); b.lines.sl[s] = Math.max(0, (Number(b.lines.sl[s]) || 0) + n); nbRedraw(); }
 function nbSet(el) { var b = S.bag, s = hhSkuOf(el), v = Math.round(Number(el.value)); b.lines.sl[s] = isFinite(v) && v >= 0 ? v : 0; nbRedraw(); }
 function nbDel(el) { var b = S.bag, s = hhSkuOf(el); b.lines.order = b.lines.order.filter(function (x) { return x !== s; }); delete b.lines.sl[s]; nbRedraw(); }
@@ -3726,6 +3760,537 @@ function goiChot() {
     });
   });
 }
+
+/* ===================== HÀNG HOÀN (06/12/2026): BÓC KIỆN HOÀN LẤY BẰNG CHỨNG KHIẾU NẠI ===================== */
+/* Nhân viên: quét mã vận đơn → chọn sàn → quay video bóc kiện → quét mã vạch từng sản phẩm, mỗi sản phẩm 1 tình trạng
+   → ảnh cho sản phẩm có vấn đề → Chốt kiện. Quản trị: thống kê, kiện có vấn đề, khiếu nại từng dòng, danh mục hàng hoá.
+   Mỗi kiện có danh sách ảnh / video: Xem ngay trong app, Tải về, Xoá. */
+var HR_SAN = { shopee: 'Shopee', tiktok: 'TikTok Shop', vtp: 'VTP' };
+var HR_TT = { ok: 'Nguyên vẹn', loi: 'Lỗi, hỏng', sai: 'Sai hàng', thieu: 'Thiếu hàng', rong: 'Kiện rỗng' };
+var HR_KN = { chua: 'Chưa khiếu nại', gui: 'Đã gửi', duyet: 'Được duyệt', tuchoi: 'Bị từ chối', khong: 'Không khiếu nại' };
+var HR_LOCAL = {};   // mã video → bản trên máy vừa quay (xem lại ngay, khỏi chờ Drive xử lý)
+function hrAny() { return can('hrBoc') || can('hrQuanLy'); }
+function hrDay(n) { return new Date(Date.now() + 7 * 36e5 - (n || 0) * 864e5).toISOString().slice(0, 10); }
+function hrTTChip(tt) {
+  var cls = tt === 'ok' ? 'ok' : (tt === 'thieu' || tt === 'sai') ? 'warn' : 'bad';
+  return '<span class="chip ' + cls + '">' + esc(HR_TT[tt] || tt) + '</span>';
+}
+function hrKnChip(kn) {
+  var cls = { chua: 'warn', gui: 'soft', duyet: 'ok', tuchoi: 'bad', khong: 'soft' }[kn] || 'soft';
+  return '<span class="chip ' + cls + '">' + esc(HR_KN[kn] || kn || '') + '</span>';
+}
+function hrSanChip(s) { return '<span class="chip dark">' + esc(HR_SAN[s] || s) + '</span>'; }
+function hrVanDe(k) { return (k.lines || []).filter(function (l) { return l.tt !== 'ok'; }); }
+function hrTime(t) { var m = String(t || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/); return m ? m[4] + ' ' + m[3] + '/' + m[2] : esc(t); }
+function hrMB(n) { n = Number(n) || 0; return n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function hrExpired(k) {
+  var d = String(k.doneAt || k.createdAt || '').slice(0, 10), keep = (S.hr && S.hr.keepDays) || 15;
+  return d && d < hrDay(keep);
+}
+
+/* ---------- Danh mục mã (file hàng hoá SSC), lưu sẵn trên máy ---------- */
+function hrCatMap() {
+  if (S.hrCat) return S.hrCat;
+  try { var c = JSON.parse(load('gm_hr_cat') || 'null'); if (c && c.list) { S.hrCat = hrCatBuild(c); } } catch (e) { /* bỏ qua */ }
+  return S.hrCat || { ver: '', map: {}, n: 0 };
+}
+function hrCatBuild(c) { var m = {}; c.list.forEach(function (r) { m[r[0]] = r; }); return { ver: c.ver, map: m, n: c.list.length }; }
+function hrCatSync(ver) {
+  var cur = hrCatMap();
+  if (!ver || cur.ver === ver) return Promise.resolve(cur);
+  return call('hrCat', {}, { quiet: true }).then(function (r) {
+    store('gm_hr_cat', JSON.stringify({ ver: r.ver, list: r.list }));
+    S.hrCat = hrCatBuild(r); return S.hrCat;
+  }).catch(function () { return cur; });
+}
+function hrCatFind(code) { var r = hrCatMap().map[normCode(code)]; return r ? { barcode: r[0], sku: r[1], ten: r[2], dacTa: r[3] } : null; }
+
+/* ---------- Màn danh sách / thống kê ---------- */
+function hrLoad() {
+  if (!S.hrF) S.hrF = { from: hrDay(0), to: hrDay(0), san: '', vd: '', q: '', kn: '' };
+  if (S.hr) viewHr(); else render('<div class="wrap stack"><div class="title">Hàng hoàn</div><div class="card muted">Đang tải…</div></div>' + nav('hr'));
+  return hrFetch();
+}
+function hrFetch() {
+  syncing(true);
+  return call('hrList', { from: S.hrF.from, to: S.hrF.to }, { quiet: true }).then(function (r) {
+    syncing(false); S.hr = r;
+    hrCatSync(r.catVer);
+    if (S.view === 'hr' && !editing()) viewHr(true);
+  }).catch(function () { syncing(false); });
+}
+function hrSetF(k, v) { S.hrF[k] = v; if (k === 'from' || k === 'to') { if (S.hrF.from > S.hrF.to) S.hrF[k === 'from' ? 'to' : 'from'] = v; hrFetch(); } viewHr(true); }
+function hrRange(n) { S.hrF.from = hrDay(n); S.hrF.to = hrDay(0); hrFetch(); viewHr(true); }
+function hrFiltered() {
+  var f = S.hrF, q = foldQ(f.q);
+  return ((S.hr && S.hr.list) || []).filter(function (k) {
+    if (f.san && k.san !== f.san) return false;
+    if (f.vd === 'vande' && !hrVanDe(k).length) return false;
+    if (f.kn && !hrVanDe(k).some(function (l) { return l.kn === f.kn; })) return false;
+    if (q && foldQ(k.mvd + ' ' + k.hoTen + ' ' + k.lines.map(function (l) { return l.barcode + ' ' + l.ten; }).join(' ')).indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function hrStats(list) {
+  var st = { kien: list.length, vande: 0, sp: 0, spLoi: 0, tien: 0, chua: 0, san: {}, nv: {}, ngay: {} };
+  list.forEach(function (k) {
+    var vd = hrVanDe(k), day = String(k.doneAt || k.createdAt).slice(0, 10);
+    if (vd.length) st.vande++;
+    k.lines.forEach(function (l) { if (l.tt !== 'rong') st.sp += l.sl; if (l.tt !== 'ok' && l.tt !== 'rong') st.spLoi += l.sl; if (Number(l.tien)) st.tien += Number(l.tien); });
+    vd.forEach(function (l) { if (l.kn === 'chua') st.chua++; });
+    st.san[k.san] = (st.san[k.san] || 0) + 1;
+    st.nv[k.hoTen] = (st.nv[k.hoTen] || 0) + 1;
+    var n = st.ngay[day] || (st.ngay[day] = { shopee: 0, tiktok: 0, vtp: 0, tong: 0, vande: 0 });
+    n[k.san] = (n[k.san] || 0) + 1; n.tong++; if (vd.length) n.vande++;
+  });
+  return st;
+}
+function viewHr(keep) {
+  var r = S.hr || { list: [], drafts: [] }, f = S.hrF, ql = can('hrQuanLy');
+  var top = '';
+  if (can('hrBoc')) {
+    var b = S.bag && S.bag.kind === 'hr' ? S.bag : null;
+    top = '<button type="button" class="btn pri block" style="height:58px;font-size:17px" onclick="hrNew()">' + ICON.scan +
+      (b ? ' Tiếp tục kiện ' + esc(b.mvd) : ' ＋ Bóc kiện hoàn') + '</button>';
+    var drafts = (r.drafts || []).filter(function (d) { return !b || d.kienId !== b.kienId; });
+    if (drafts.length) top += '<div class="card stack" style="border-color:var(--warn)"><div class="bold">Kiện đang bóc dở</div>' + drafts.map(function (d) {
+      return '<div class="row between wrapflex"><div><b>' + esc(d.mvd) + '</b> ' + hrSanChip(d.san) + ' <span class="muted small">bắt đầu ' + hrTime(d.createdAt) + '</span></div>' +
+        '<button type="button" class="btn sm pri" onclick="hrResume(\'' + esc(d.kienId) + '\')">Tiếp tục</button></div>';
+    }).join('') + '</div>';
+  }
+  var quick = [[0, 'Hôm nay'], [6, '7 ngày'], [29, '30 ngày']].map(function (x) {
+    var on = f.from === hrDay(x[0]) && f.to === hrDay(0);
+    return '<button type="button" class="tab ' + (on ? 'on' : '') + '" onclick="hrRange(' + x[0] + ')">' + x[1] + '</button>';
+  }).join('');
+  var filt = '<div class="card stack">' +
+    '<div class="row wrapflex" style="gap:8px"><div class="tabs">' + quick + '</div>' +
+    '<input class="in" type="date" style="flex:0 1 160px" value="' + esc(f.from) + '" onchange="hrSetF(\'from\',this.value)"><span class="muted">→</span>' +
+    '<input class="in" type="date" style="flex:0 1 160px" value="' + esc(f.to) + '" onchange="hrSetF(\'to\',this.value)"></div>' +
+    '<div class="row wrapflex" style="gap:8px"><input class="in" style="flex:1 1 200px" placeholder="Tìm mã vận đơn, mã sản phẩm, nhân viên" value="' + esc(f.q) + '" oninput="S.hrF.q=this.value;hrDrawList()">' +
+    '<select class="in" style="flex:0 1 150px" onchange="hrSetF(\'san\',this.value)"><option value="">Mọi sàn</option>' +
+    Object.keys(HR_SAN).map(function (s) { return '<option value="' + s + '"' + (f.san === s ? ' selected' : '') + '>' + HR_SAN[s] + '</option>'; }).join('') + '</select>' +
+    '<select class="in" style="flex:0 1 170px" onchange="hrSetF(\'vd\',this.value)"><option value="">Mọi kiện</option><option value="vande"' + (f.vd === 'vande' ? ' selected' : '') + '>Chỉ kiện có vấn đề</option></select>' +
+    (ql ? '<select class="in" style="flex:0 1 180px" onchange="hrSetF(\'kn\',this.value)"><option value="">Mọi trạng thái khiếu nại</option>' +
+      Object.keys(HR_KN).map(function (k) { return '<option value="' + k + '"' + (f.kn === k ? ' selected' : '') + '>' + HR_KN[k] + '</option>'; }).join('') + '</select>' : '') +
+    '</div></div>';
+  var sheetMiss = ((r.list || []).filter(function (k) { return !k.sheetOk; })).length;
+  var tools = ql ? '<div class="card stack"><div class="row between wrapflex"><div><div class="bold">Danh mục hàng hoá</div>' +
+    '<div class="muted small">' + fmtN(r.catCount || 0) + ' mã' + (r.catAt ? ' · cập nhật ' + esc(r.catAt) : ' · chưa có, tải file hàng hoá lên') + '</div></div>' +
+    '<button type="button" class="btn sm" onclick="$(\'hrcatf\').click()">' + ICON.up + ' Cập nhật danh mục</button></div>' +
+    '<div class="row wrapflex small" style="gap:12px"><a href="' + esc(r.sheetUrl || '#') + '" target="_blank" rel="noopener">Mở file Google Sheet hàng hoàn</a>' +
+    (r.folderUrl ? '<a href="' + esc(r.folderUrl) + '" target="_blank" rel="noopener">Thư mục video trên Drive</a>' : '') + '</div>' +
+    (sheetMiss ? '<div class="row between wrapflex" style="color:var(--bad)"><b>' + sheetMiss + ' kiện chưa ghi được lên Google Sheet</b><button type="button" class="btn sm" onclick="hrSheetRetry()">Ghi lại</button></div>' : '') +
+    '<input type="file" id="hrcatf" accept=".xlsx,.xls,.csv" hidden onchange="hrCatUpload(this)"></div>' : '';
+  render('<div class="wrap stack"><div class="row between wrapflex"><div><div class="eyebrow">Mục</div><div class="title">Hàng hoàn</div></div>' +
+    (S.hrDem ? '<span class="chip ok">Phiên này đã bóc ' + S.hrDem + ' kiện</span>' : '') + '</div>' +
+    top + filt + '<div id="hrstats"></div>' + tools + '<div id="hrlist" class="stack"></div></div>' + hrViewerHtml() + nav('hr'), keep);
+  hrDrawList();
+}
+function hrDrawList() {
+  var list = hrFiltered(), st = hrStats(list), ql = can('hrQuanLy');
+  var cards = '<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">' +
+    '<div class="card"><div class="muted small">Số kiện</div><div class="title">' + fmtN(st.kien) + '</div><div class="muted small">' +
+    Object.keys(HR_SAN).map(function (s) { return HR_SAN[s] + ' ' + (st.san[s] || 0); }).join(' · ') + '</div></div>' +
+    '<div class="card"><div class="muted small">Kiện có vấn đề</div><div class="title" style="color:var(--bad)">' + fmtN(st.vande) + '</div><div class="muted small">' + fmtN(st.spLoi) + ' sản phẩm lỗi / sai / thiếu</div></div>' +
+    (ql ? '<div class="card"><div class="muted small">Chưa khiếu nại</div><div class="title" style="color:var(--warn)">' + fmtN(st.chua) + '</div><div class="muted small">dòng có vấn đề</div></div>' +
+      '<div class="card"><div class="muted small">Tiền được đền</div><div class="title">' + fmtN(st.tien) + '</div><div class="muted small">đồng</div></div>' : '') + '</div>';
+  var days = Object.keys(st.ngay).sort().reverse();
+  if (ql && days.length > 1) cards += '<div class="card stack"><div class="bold">Theo ngày</div><div class="tablebox"><table class="t" style="min-width:460px"><thead><tr><th>Ngày</th>' +
+    Object.keys(HR_SAN).map(function (s) { return '<th class="num">' + HR_SAN[s] + '</th>'; }).join('') + '<th class="num">Tổng</th><th class="num">Có vấn đề</th></tr></thead><tbody>' +
+    days.map(function (d) {
+      var n = st.ngay[d];
+      return '<tr><td>' + d.split('-').reverse().join('/') + '</td>' + Object.keys(HR_SAN).map(function (s) { return '<td class="num">' + (n[s] || 0) + '</td>'; }).join('') +
+        '<td class="num bold">' + n.tong + '</td><td class="num" style="color:var(--bad)">' + (n.vande || '') + '</td></tr>';
+    }).join('') + '</tbody></table></div></div>';
+  if (ql && Object.keys(st.nv).length) cards += '<div class="card stack"><div class="bold">Theo nhân viên</div><div class="row wrapflex" style="gap:6px">' +
+    Object.keys(st.nv).sort(function (a, b) { return st.nv[b] - st.nv[a]; }).map(function (n) { return '<span class="chip soft">' + esc(n) + ' · ' + st.nv[n] + ' kiện</span>'; }).join('') + '</div></div>';
+  if ($('hrstats')) $('hrstats').innerHTML = cards;
+  var html = list.length ? list.map(hrCard).join('') : '<div class="card muted">Không có kiện hoàn nào trong khoảng này.</div>';
+  if ($('hrlist')) $('hrlist').innerHTML = '<div class="row between"><h3 style="margin:0">Kiện đã bóc (' + list.length + ')</h3></div>' + html;
+}
+function hrCard(k) {
+  var open = S.hrOpen === k.kienId, vd = hrVanDe(k);
+  var sum = k.lines.map(function (l) {
+    return l.tt === 'rong' ? hrTTChip('rong') : '<span class="small">' + esc(l.barcode) + ' ×' + l.sl + '</span> ' + (l.tt === 'ok' ? '' : hrTTChip(l.tt));
+  }).join(' · ');
+  var head = '<button type="button" class="hrhead" onclick="hrToggle(\'' + esc(k.kienId) + '\')">' +
+    '<div class="row between wrapflex" style="gap:6px"><div class="bold" style="font-size:16px">' + esc(k.mvd) + '</div><div class="row" style="gap:6px">' + hrSanChip(k.san) +
+    (vd.length ? '<span class="chip bad">' + vd.length + ' có vấn đề</span>' : '<span class="chip ok">Nguyên vẹn</span>') +
+    (k.sheetOk ? '' : '<span class="chip warn">Chưa lên Sheet</span>') + '</div></div>' +
+    '<div class="small" style="text-align:left">' + sum + '</div>' +
+    '<div class="muted small" style="text-align:left">' + esc(k.hoTen) + ' · ' + hrTime(k.doneAt || k.createdAt) + ' · ' +
+    (k.videoId === 'pending' ? 'video đang tải' : k.media.filter(function (m) { return m.kind === 'video'; }).length + ' video') + ', ' +
+    k.media.filter(function (m) { return m.kind === 'photo'; }).length + ' ảnh' + (k.ghiChu ? ' · ' + esc(k.ghiChu) : '') + '</div></button>';
+  if (!open) return '<div class="card hrcard">' + head + '</div>';
+  return '<div class="card hrcard stack">' + head + hrLinesDone(k) + hrMediaList(k, null) + '</div>';
+}
+function hrToggle(id) { S.hrOpen = S.hrOpen === id ? null : id; hrDrawList(); }
+function hrLinesDone(k) {
+  var ql = can('hrQuanLy');
+  return '<div class="stack" style="gap:8px">' + k.lines.map(function (l) {
+    var anh = k.media.filter(function (m) { return m.kind === 'photo' && m.lineId === l.id; }).length;
+    var kn = l.tt === 'ok' ? '' : (ql
+      ? '<div class="row wrapflex hrkn" style="gap:6px"><select class="in" id="hrkn_' + esc(l.id) + '">' +
+        Object.keys(HR_KN).map(function (x) { return '<option value="' + x + '"' + (l.kn === x ? ' selected' : '') + '>' + HR_KN[x] + '</option>'; }).join('') + '</select>' +
+        '<input class="in" id="hrtien_' + esc(l.id) + '" inputmode="numeric" placeholder="Tiền đền" value="' + esc(l.tien) + '" style="flex:0 1 120px">' +
+        '<input class="in" id="hrkg_' + esc(l.id) + '" placeholder="Ghi chú khiếu nại" value="' + esc(l.knGhi) + '" style="flex:1 1 160px">' +
+        '<button type="button" class="btn sm pri" onclick="hrKnSave(\'' + esc(k.kienId) + '\',\'' + esc(l.id) + '\')">Lưu</button></div>'
+      : '<div class="small">' + hrKnChip(l.kn) + (l.tien ? ' · Đền ' + fmtN(l.tien) + 'đ' : '') + (l.knGhi ? ' · ' + esc(l.knGhi) : '') + '</div>');
+    return '<div class="card stack" style="padding:10px 12px;gap:6px;' + (l.tt === 'ok' ? '' : 'border-color:var(--bad)') + '">' +
+      '<div class="row between wrapflex" style="gap:6px"><div style="min-width:0"><div class="bold">' + (l.tt === 'rong' ? 'Kiện rỗng' : esc(l.barcode) + ' × ' + l.sl) +
+      (l.la ? ' <span class="chip warn">Mã lạ</span>' : '') + '</div>' +
+      '<div class="muted small">' + esc([l.ten, l.dacTa].filter(String).join(' · ')) + (anh ? ' · ' + anh + ' ảnh' : '') + '</div></div>' + hrTTChip(l.tt) + '</div>' + kn + '</div>';
+  }).join('') + '</div>';
+}
+function hrKnSave(kid, lid) {
+  call('hrKn', { kienId: kid, lineId: lid, kn: $('hrkn_' + lid).value, tien: $('hrtien_' + lid).value, knGhi: $('hrkg_' + lid).value }, { text: 'Đang lưu khiếu nại…' }).then(function (r) {
+    hrReplace(r.kien);
+    toast(r.sheetErr ? 'Đã lưu trong app, nhưng chưa ghi được lên Sheet: ' + r.sheetErr : 'Đã lưu khiếu nại, Sheet đã cập nhật.', !!r.sheetErr);
+    hrDrawList();
+  });
+}
+function hrReplace(k) {
+  if (!S.hr) return;
+  S.hr.list = S.hr.list.map(function (x) { return x.kienId === k.kienId ? k : x; });
+}
+function hrSheetRetry() {
+  call('hrSheetRetry', {}, { text: 'Đang ghi lại lên Google Sheet…' }).then(function (r) {
+    toast(r.con ? 'Ghi được ' + r.ok + ' kiện, còn ' + r.con + ' kiện lỗi: ' + r.err : 'Đã ghi đủ ' + r.ok + ' kiện lên Sheet.', !!r.con);
+    hrFetch();
+  });
+}
+
+/* ---------- Danh mục: đọc file hàng hoá ngay trên máy, chỉ gửi Barcode, SKU, Tên, Đặc tả ---------- */
+function hrCatUpload(input) {
+  var f = input.files && input.files[0]; input.value = '';
+  if (!f) return;
+  busy(true, 'Đang đọc file hàng hoá…');
+  loadXlsx().then(function () { return f.arrayBuffer(); }).then(function (buf) {
+    var wb = XLSX.read(buf, { type: 'array' }), rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+    var h = -1, c = {};
+    for (var i = 0; i < Math.min(10, rows.length) && h < 0; i++) {
+      var n = rows[i].map(function (x) { return foldQ(x).trim(); });
+      if (n.indexOf('barcode') >= 0) { h = i; c = { bc: n.indexOf('barcode'), sku: n.indexOf('sku'), ten: n.indexOf('ten'), dt: n.indexOf('dac ta') }; }
+    }
+    busy(false);
+    if (h < 0) return toast('Không thấy cột "Barcode" trong file. Chọn đúng file hàng hoá xuất từ SSC nhé.', true);
+    var out = rows.slice(h + 1).map(function (r) {
+      var g = function (j) { return j >= 0 ? String(r[j] || '').trim() : ''; };
+      return [g(c.bc), g(c.sku), g(c.ten), g(c.dt)];
+    }).filter(function (r) { return r[0]; });
+    return ask('File có ' + fmtN(out.length) + ' mã. Thay danh mục hàng hoá cũ bằng file này?', { ok: 'Cập nhật' }).then(function (ok) {
+      if (!ok) return;
+      return call('hrCatSave', { rows: out }, { text: 'Đang lưu ' + fmtN(out.length) + ' mã…' }).then(function (r) {
+        toast('Đã cập nhật danh mục: ' + fmtN(r.count) + ' mã.');
+        hrCatSync(r.ver); hrFetch();
+      });
+    });
+  }).catch(function (e) { busy(false); toast((e && e.message) || 'Không đọc được file.', true); });
+}
+
+/* ---------- Danh sách ảnh / video của 1 kiện: Xem · Tải về · Xoá ---------- */
+function hrCanDel(k, m) {
+  if (k.status === 'done') return can('hrQuanLy');
+  return m.user === (S.user && S.user.username) || isAdmin();
+}
+function hrMediaList(k, b) {
+  var items = (k.media || []).slice();
+  if (b) {   // kiện đang bóc: video quay trên máy (chưa vào danh sách của máy chủ)
+    if (b.videoId && !items.some(function (m) { return m.id === b.videoId; }))
+      items.unshift({ id: b.videoId, kind: 'video', name: 'Video bóc kiện', size: b.videoSize || 0, at: '', user: S.user.username, hoTen: S.user.hoTen, local: true });
+    else if (b.job && !b.videoId) items.unshift({ id: '', kind: 'video', name: 'Video bóc kiện', size: b.job.size, at: '', user: S.user.username, hoTen: S.user.hoTen, job: true });
+    (b.pend || []).forEach(function (p) { items.push({ id: '', kind: 'photo', name: 'Ảnh đang tải…', size: 0, thumb: p.thumb, user: S.user.username, hoTen: S.user.hoTen, pend: true, lineId: p.lineId }); });
+  }
+  var exp = k.status === 'done' && hrExpired(k), lineName = {};
+  (b ? b.lines : k.lines || []).forEach(function (l) { lineName[l.id] = l.tt === 'rong' ? 'Kiện rỗng' : l.barcode; });
+  if (!items.length && k.videoId !== 'pending') return '';
+  var rows = items.map(function (m) {
+    var sub = m.pend ? 'Đang tải lên…' : m.job ? 'Đang tải lên Drive ' + pct(b.job.sent, b.job.size) + '% · ' + hrMB(m.size) :
+      (m.size ? hrMB(m.size) + ' · ' : '') + (exp ? 'Đã tự xoá sau ' + ((S.hr && S.hr.keepDays) || 15) + ' ngày' : 'Đã lưu Google Drive') + (m.at ? ' · ' + hrTime(m.at) : '');
+    var view = (m.id || m.job || m.thumb) && !exp ? '<button type="button" class="hrmb" title="Xem" aria-label="Xem" onclick="hrView(\'' + esc(k.kienId) + '\',\'' + esc(m.id) + '\',\'' + m.kind + '\')">👁</button>' : '';
+    var dl = m.id && !exp ? '<a class="hrmb" title="Tải về" aria-label="Tải về" href="https://drive.google.com/uc?export=download&id=' + esc(m.id) + '" target="_blank" rel="noopener">⬇</a>' : '';
+    var del = m.id && !m.local && hrCanDel(k, m) ? '<button type="button" class="hrmb del" title="Xoá" aria-label="Xoá" onclick="hrDelMedia(\'' + esc(k.kienId) + '\',\'' + esc(m.id) + '\')">🗑</button>' : '';
+    if (b && m.kind === 'video' && (m.local || m.job)) del = '<button type="button" class="hrmb del" title="Bỏ video, quay lại" aria-label="Bỏ video" onclick="redoVideo()">🗑</button>';
+    var icon = m.kind === 'video' ? '🎬' : (m.thumb || (b && b.thumbs[m.id]) ? '<img src="' + (m.thumb || b.thumbs[m.id]) + '" alt="">' : '📷');
+    return '<div class="hrm"><div class="hric">' + icon + '</div><div class="grow" style="min-width:0">' +
+      '<div class="bold hrname">' + esc(m.name || (m.kind === 'video' ? 'Video' : 'Ảnh')) + '</div>' +
+      '<div class="muted small">' + sub + (m.kind === 'photo' ? ' · ' + (m.lineId && lineName[m.lineId] ? 'Ảnh của ' + esc(lineName[m.lineId]) : 'Ảnh chung của kiện') : '') + '</div>' +
+      '<div class="muted small">Người quay / tải lên: ' + esc(m.hoTen || m.user) + '</div></div>' +
+      '<div class="row hrmbtns" style="gap:6px;flex:none">' + view + dl + del + '</div></div>';
+  }).join('');
+  if (k.videoId === 'pending') rows = '<div class="hrm"><div class="hric">🎬</div><div class="grow"><div class="bold">Video bóc kiện</div><div class="muted small">⏳ Đang tải lên từ máy của ' + esc(k.hoTen) + '</div></div></div>' + rows;
+  return '<div class="hrmlist"><div class="row between"><div class="bold">Ảnh / video · ' + esc(k.mvd) + '</div><span class="muted small">' + items.length + ' tệp</span></div>' + rows + '</div>';
+}
+function hrFindK(kid) {
+  var b = S.bag && S.bag.kind === 'hr' && S.bag.kienId === kid ? S.bag : null;
+  if (b) return { k: b.k, b: b };
+  var k = ((S.hr && S.hr.list) || []).filter(function (x) { return x.kienId === kid; })[0];
+  return { k: k, b: null };
+}
+function hrDelMedia(kid, fid) {
+  var x = hrFindK(kid); if (!x.k) return;
+  var m = x.k.media.filter(function (y) { return y.id === fid; })[0] || {};
+  ask('Xoá ' + (m.kind === 'video' ? 'video' : 'ảnh') + ' "' + (m.name || '') + '"?' + (x.k.status === 'done' ? ' Kiện đã chốt, tệp sẽ vào thùng rác Drive và link trên Sheet cũng bỏ.' : ''), { ok: 'Xoá', danger: true }).then(function (ok) {
+    if (!ok) return;
+    call('hrDelMedia', { kienId: kid, fileId: fid }, { text: 'Đang xoá…' }).then(function (r) {
+      if (x.b) { x.b.k = r.kien; hrRedraw(); } else { hrReplace(r.kien); hrDrawList(); }
+      toast('Đã xoá.');
+    });
+  });
+}
+function hrViewerHtml() { return '<div id="hrview" class="hrview" hidden onclick="if(event.target===this)hrViewClose()"></div>'; }
+function hrView(kid, fid, kind) {
+  var x = hrFindK(kid), box = $('hrview'); if (!box) return;
+  var b = x.b, src = '', html = '';
+  if (kind === 'video') {
+    if (fid && HR_LOCAL[fid]) src = HR_LOCAL[fid];
+    else if (b && b.job && b.job.parts && b.job.parts.length && (!fid || !b.videoId)) src = URL.createObjectURL(new Blob(b.job.parts, { type: b.job.mime || 'video/mp4' }));
+    html = src ? '<video src="' + src + '" controls autoplay playsinline></video>'
+      : '<iframe src="https://drive.google.com/file/d/' + esc(fid) + '/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>' +
+        '<div class="small hrvnote">Video mới tải lên cần khoảng 10 phút để Drive xử lý. Nếu chưa phát được, thử lại sau ít phút.</div>';
+  } else {
+    var th = b && (b.thumbs[fid] || ((b.pend || []).filter(function (p) { return !fid && p.thumb; })[0] || {}).thumb);
+    html = '<img src="' + (th || 'https://drive.google.com/thumbnail?id=' + esc(fid) + '&sz=w1600') + '" alt="Ảnh hàng hoàn">';
+  }
+  box.innerHTML = '<div class="hrvbox"><div class="row between" style="gap:8px"><div class="bold" style="color:#fff">' + esc(x.k ? x.k.mvd : '') + '</div>' +
+    '<div class="row" style="gap:6px">' + (fid ? '<a class="btn sm" href="https://drive.google.com/file/d/' + esc(fid) + '/view" target="_blank" rel="noopener">Mở trên Drive</a>' : '') +
+    '<button type="button" class="btn sm" onclick="hrViewClose()">Đóng</button></div></div>' + html + '</div>';
+  box.hidden = false;
+}
+function hrViewClose() { var box = $('hrview'); if (!box) return; box.innerHTML = ''; box.hidden = true; }
+
+/* ---------- Màn bóc 1 kiện ---------- */
+function hrNew() {
+  if (!(S.bag && S.bag.kind === 'hr')) { S.bag = null; S.hrFound = null; }
+  hrCatSync(S.hr && S.hr.catVer);
+  S.view = 'rbag'; viewRBag();
+  setTimeout(function () { var i = $('hrmvd'); if (i) i.focus(); }, 50);
+}
+function hrMkBag(k) {
+  var saved = null; try { saved = JSON.parse(load('gm_hr_' + k.kienId) || 'null'); } catch (e) { saved = null; }
+  var bag = { kind: 'hr', kienId: k.kienId, bagId: k.kienId, baoNo: k.mvd, mvd: k.mvd, san: k.san, k: k, job: null, videoId: null, videoSize: 0,
+    lines: (saved && saved.lines) || [], rong: !!(saved && saved.rong), ghiChu: (saved && saved.ghiChu) || '', pend: [], thumbs: {}, photos: [], ready: Promise.resolve() };
+  return bag;
+}
+function hrResume(id) {
+  call('hrGet', { kienId: id }, { text: 'Đang mở kiện…' }).then(function (k) {
+    if (k.status !== 'draft') { toast('Kiện này đã chốt rồi.'); return hrFetch(); }
+    var bag = hrMkBag(k); S.bag = bag; vqAttach(bag); S.view = 'rbag'; viewRBag();
+  });
+}
+function hrFind(code) {
+  code = normCode(code); if (!code) return;
+  if (SCAN) closeScanner();
+  call('hrFind', { mvd: code }, { text: 'Đang kiểm tra mã vận đơn…' }).then(function (r) {
+    S.hrFound = { mvd: r.mvd, daBoc: r.daBoc || [], san: S.hrSan || '' }; viewRBag();
+  });
+}
+function hrPickSan(s) { S.hrSan = s; if (S.hrFound) S.hrFound.san = s; viewRBag(); }
+function hrStart() {
+  var f = S.hrFound; if (!f) return;
+  if (!f.san) return toast('Chọn sàn trước nhé.', true);
+  call('hrStart', { mvd: f.mvd, san: f.san }, { text: 'Đang mở kiện…' }).then(function (k) {
+    var bag = hrMkBag(k); S.bag = bag; S.hrFound = null; vqAttach(bag); viewRBag();
+  });
+}
+function hrKeep(b) { if (b && b.kienId) store('gm_hr_' + b.kienId, JSON.stringify({ lines: b.lines, rong: b.rong, ghiChu: b.ghiChu })); }
+function hrNewId() { return 'L' + Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 5); }
+function hrScanItem(code) {
+  var b = S.bag; if (!b || b.kind !== 'hr') return;
+  code = normCode(code); if (!code) return;
+  var it = hrCatFind(code), hint = $('scanhint');
+  var add = function (la) {
+    var l = b.lines.filter(function (x) { return x.barcode === code && x.tt === 'ok'; })[0];
+    if (l) l.sl += 1;
+    else b.lines.push({ id: hrNewId(), barcode: code, sku: it ? it.sku : '', ten: it ? it.ten : '', dacTa: it ? it.dacTa : '', la: !!la, sl: 1, tt: 'ok' });
+    b.rong = false; hrRedraw();
+  };
+  if (it) {
+    try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) { /* bỏ qua */ }
+    add(false);
+    if (hint) hint.innerHTML = 'Đã thêm <b>' + esc(code) + '</b> · ' + esc(it.dacTa || it.ten);
+    return;
+  }
+  try { if (navigator.vibrate) navigator.vibrate([80, 60, 80]); } catch (e) { /* bỏ qua */ }
+  if (SCAN) closeScanner();
+  ask('Mã ' + code + ' không có trong danh mục hàng hoá. Vẫn thêm (ghi là mã lạ)?', { ok: 'Thêm mã lạ' }).then(function (ok) { if (ok) add(true); });
+}
+function hrItemTyped() { var i = $('hritem'); var v = i.value; i.value = ''; hrScanItem(v); setTimeout(function () { var j = $('hritem'); if (j) j.focus(); }, 30); }
+function hrLine(id) { return S.bag.lines.filter(function (l) { return l.id === id; })[0]; }
+function hrStep(id, d) { var l = hrLine(id); if (!l) return; l.sl = Math.max(1, l.sl + d); hrRedraw(); }
+function hrSetSl(id, el) { var l = hrLine(id), v = Math.round(Number(el.value)); if (!l) return; if (isFinite(v) && v > 0) l.sl = v; hrRedraw(); }
+function hrSetTT(id, v) { var l = hrLine(id); if (!l) return; l.tt = v; hrRedraw(); }
+function hrDelLine(id) {
+  var b = S.bag, l = hrLine(id); if (!l) return;
+  var anh = b.k.media.filter(function (m) { return m.lineId === id; }).length;
+  (anh ? ask('Bỏ sản phẩm ' + l.barcode + '? ' + anh + ' ảnh của sản phẩm này sẽ thành ảnh chung của kiện.', { ok: 'Bỏ' }) : Promise.resolve(true)).then(function (ok) {
+    if (!ok) return;
+    b.lines = b.lines.filter(function (x) { return x.id !== id; });
+    b.k.media.forEach(function (m) { if (m.lineId === id) m.lineId = ''; });
+    hrRedraw();
+  });
+}
+function hrSetRong(on) { var b = S.bag; b.rong = !!on; hrRedraw(); }
+function hrPhoto(lineId) { S.hrPhotoLine = lineId || ''; $('hrpf').click(); }
+function hrGotPhotos(input) {
+  var files = Array.prototype.slice.call(input.files || []); input.value = '';
+  var bag = S.bag, lid = S.hrPhotoLine || ''; if (!bag || bag.kind !== 'hr') return;
+  files.forEach(function (f) {
+    compressImage(f, 1600, 0.8).then(function (dataUrl) {
+      var p = { thumb: dataUrl, lineId: lid };
+      bag.pend.push(p); hrRedraw();
+      return call('uploadPhoto', { bagId: bag.kienId, dataUrl: dataUrl, lineId: lid }, { quiet: true }).then(function (r) {
+        bag.pend.splice(bag.pend.indexOf(p), 1); bag.thumbs[r.fileId] = dataUrl; bag.k.media.push(r.media);
+        if (S.bag === bag) hrRedraw();
+      }).catch(function () { bag.pend.splice(bag.pend.indexOf(p), 1); if (S.bag === bag) hrRedraw(); });
+    });
+  });
+}
+function hrLinePhotos(b, l) {
+  var ph = b.k.media.filter(function (m) { return m.kind === 'photo' && m.lineId === l.id; });
+  var pend = b.pend.filter(function (p) { return p.lineId === l.id; });
+  return '<div class="hrph">' + ph.map(function (m) {
+    return '<button type="button" onclick="hrView(\'' + esc(b.kienId) + '\',\'' + esc(m.id) + '\',\'photo\')"><img src="' + (b.thumbs[m.id] || 'https://drive.google.com/thumbnail?id=' + esc(m.id) + '&sz=w200') + '" alt=""></button>';
+  }).join('') + pend.map(function (p) { return '<span class="hrpend"><img src="' + p.thumb + '" alt=""><i>đang tải</i></span>'; }).join('') +
+    '<button type="button" class="hradd" onclick="hrPhoto(\'' + esc(l.id) + '\')" aria-label="Chụp ảnh sản phẩm">' + ICON.cam + '</button></div>';
+}
+function hrLinesHtml(b) {
+  if (!b.lines.length) return '<div class="muted small">Chưa có sản phẩm nào. Quét mã vạch trên từng sản phẩm.</div>' +
+    '<label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" style="width:22px;height:22px;accent-color:var(--pri)"' + (b.rong ? ' checked' : '') + ' onchange="hrSetRong(this.checked)">' +
+    '<span><b>Kiện rỗng</b> (mở ra không có sản phẩm nào), chụp ảnh kiện ở bước 04</span></label>';
+  return b.lines.slice().reverse().map(function (l) {
+    var id = esc(l.id), need = l.tt !== 'ok', has = b.k.media.some(function (m) { return m.lineId === l.id; }) || b.pend.some(function (p) { return p.lineId === l.id; });
+    return '<div class="card stack" style="padding:10px 12px;gap:8px;' + (need ? 'border-color:var(--bad)' : 'border-color:var(--ok)') + '">' +
+      '<div class="row between wrapflex" style="gap:8px"><div style="flex:1 1 170px;min-width:0"><div class="bold">' + esc(l.barcode) + (l.la ? ' <span class="chip warn">Mã lạ</span>' : '') + '</div>' +
+      '<div class="muted small">' + esc([l.ten, l.dacTa].filter(String).join(' · ') || 'Không có trong danh mục') + '</div></div>' +
+      '<div class="row" style="gap:6px;flex:none;margin-left:auto"><button type="button" class="btn sm" onclick="hrStep(\'' + id + '\',-1)">−</button>' +
+      '<input class="in" style="width:64px;height:42px;text-align:center" inputmode="numeric" value="' + l.sl + '" onchange="hrSetSl(\'' + id + '\',this)">' +
+      '<button type="button" class="btn sm" onclick="hrStep(\'' + id + '\',1)">+</button>' +
+      '<button type="button" class="btn sm" title="Bỏ sản phẩm" onclick="hrDelLine(\'' + id + '\')">✕</button></div></div>' +
+      '<div class="hrtt">' + ['ok', 'loi', 'sai', 'thieu'].map(function (t) {
+        return '<button type="button" class="' + (l.tt === t ? 'on ' + (t === 'ok' ? 'ok' : 'bad') : '') + '" onclick="hrSetTT(\'' + id + '\',\'' + t + '\')">' + HR_TT[t] + '</button>';
+      }).join('') + '</div>' +
+      (need || has ? '<div class="small">' + (need && !has ? '<b style="color:var(--bad)">Bắt buộc chụp ít nhất 1 ảnh sản phẩm này</b>' : 'Ảnh sản phẩm') + '</div>' + hrLinePhotos(b, l) : '') +
+      '</div>';
+  }).join('');
+}
+function hrGeneralPhotos(b) {
+  var ph = b.k.media.filter(function (m) { return m.kind === 'photo' && !m.lineId; }), pend = b.pend.filter(function (p) { return !p.lineId; });
+  return '<div class="hrph">' + ph.map(function (m) {
+    return '<button type="button" onclick="hrView(\'' + esc(b.kienId) + '\',\'' + esc(m.id) + '\',\'photo\')"><img src="' + (b.thumbs[m.id] || 'https://drive.google.com/thumbnail?id=' + esc(m.id) + '&sz=w200') + '" alt=""></button>';
+  }).join('') + pend.map(function (p) { return '<span class="hrpend"><img src="' + p.thumb + '" alt=""><i>đang tải</i></span>'; }).join('') +
+    '<button type="button" class="hradd" onclick="hrPhoto(\'\')" aria-label="Chụp ảnh chung của kiện">' + ICON.cam + '</button></div>';
+}
+function hrCount(b) {
+  var sp = 0, vd = 0; b.lines.forEach(function (l) { sp += l.sl; if (l.tt !== 'ok') vd++; });
+  return { sp: sp, vd: vd };
+}
+function hrBtn(b) {
+  if (!b.lines.length) return b.rong ? '✓ Chốt kiện rỗng' : '✓ Chốt kiện';
+  var c = hrCount(b); return '✓ Chốt kiện · ' + fmtN(c.sp) + ' sản phẩm' + (c.vd ? ' · ' + c.vd + ' có vấn đề' : '');
+}
+function viewRBag() {
+  var b = S.bag && S.bag.kind === 'hr' ? S.bag : null, f = S.hrFound;
+  var s1 = '<div class="card stack"><h3 style="margin:0"><span class="stepno">01</span>Quét mã vận đơn, chọn sàn</h3>';
+  if (b) {
+    s1 += '<div class="card row between wrapflex" style="padding:12px;background:var(--tint)"><div><div class="eyebrow">' + esc(HR_SAN[b.san]) + '</div>' +
+      '<div class="bold" style="font-size:19px">' + esc(b.mvd) + '</div></div><button type="button" class="btn sm" onclick="hrDrop()">Bỏ kiện này</button></div>';
+  } else {
+    s1 += '<div class="row wrapflex" style="gap:8px"><input class="in" style="flex:1 1 200px" id="hrmvd" autocomplete="off" autocapitalize="characters" placeholder="Quét / gõ mã vận đơn" onkeydown="if(event.key===\'Enter\'){event.preventDefault();hrFind(this.value)}">' +
+      '<button type="button" class="btn sm pri" style="height:50px" onclick="hrFind($(\'hrmvd\').value)">Tiếp</button>' +
+      (CAN_SCAN ? '<button type="button" class="btn sm" style="height:50px" onclick="openScanner(hrFind)" title="Quét bằng camera">' + ICON.scan + '</button>' : '') + '</div>';
+    if (f) {
+      s1 += '<div class="card stack" style="padding:12px;' + (f.daBoc.length ? 'border-color:var(--bad)' : 'background:var(--tint)') + '">' +
+        '<div class="bold" style="font-size:19px">' + esc(f.mvd) + '</div>' +
+        (f.daBoc.length ? '<div class="small" style="color:var(--bad)"><b>Mã vận đơn này đã bóc ' + f.daBoc.length + ' lần</b> (gần nhất: ' + esc(f.daBoc[0].hoTen) + ' lúc ' + hrTime(f.daBoc[0].doneAt) + '). Kiểm tra lại, có thể quét trùng kiện.</div>' : '') +
+        '<div class="small bold">Kiện của sàn nào?</div><div class="hrtt">' + Object.keys(HR_SAN).map(function (s) {
+          return '<button type="button" class="' + (f.san === s ? 'on ok' : '') + '" onclick="hrPickSan(\'' + s + '\')">' + HR_SAN[s] + '</button>';
+        }).join('') + '</div>' +
+        '<div class="row" style="gap:8px"><button type="button" class="btn pri" onclick="hrStart()">' + (f.daBoc.length ? 'Vẫn bóc kiện này' : 'Bắt đầu bóc kiện') + '</button>' +
+        '<button type="button" class="btn" onclick="S.hrFound=null;viewRBag()">Quét mã khác</button></div></div>';
+    }
+    s1 += '<div class="muted small">Máy quét cầm tay: bấm vào ô rồi quét, máy tự Enter.' + (hrCatMap().n ? '' : ' <b style="color:var(--warn)">Máy này chưa có danh mục hàng hoá, mở mục Hàng hoàn khi có mạng để tải.</b>') + '</div>';
+  }
+  s1 += '</div>';
+  var rest = '';
+  if (b) {
+    rest = '<div class="card stack"><h3 style="margin:0"><span class="stepno">02</span>Video bóc kiện <span class="chip bad" style="margin-left:6px">Bắt buộc</span></h3>' +
+      '<div class="muted small">Quay rõ tem vận đơn trước, rồi bóc kiện và đưa từng sản phẩm vào khung hình.</div><div id="nbvid">' + vidBox(b) + '</div></div>' +
+      '<div class="card stack"><h3 style="margin:0"><span class="stepno">03</span>Sản phẩm trong kiện</h3>' +
+      '<div class="row wrapflex" style="gap:8px"><input class="in" style="flex:1 1 170px" id="hritem" autocomplete="off" autocapitalize="characters" placeholder="Quét / gõ mã vạch sản phẩm" onkeydown="if(event.key===\'Enter\'){event.preventDefault();hrItemTyped()}">' +
+      (CAN_SCAN ? '<button type="button" class="btn sm" style="height:50px" onclick="openScanner(hrScanItem)" title="Quét bằng camera">' + ICON.scan + '</button>' : '') + '</div>' +
+      '<div class="muted small">Mỗi sản phẩm chọn 1 tình trạng. Sản phẩm không phải "Nguyên vẹn" thì bắt buộc chụp ảnh.</div>' +
+      '<div id="hrlines" class="stack" style="gap:8px">' + hrLinesHtml(b) + '</div></div>' +
+      '<div class="card stack"><h3 style="margin:0"><span class="stepno">04</span>Ảnh chung của kiện <span id="hrphreq">' + hrPhReq(b) + '</span></h3>' +
+      '<div class="muted small">Tem vận đơn, bao bì, kiện bị móp / rách…</div><div id="hrgph">' + hrGeneralPhotos(b) + '</div>' +
+      '<label class="f">Ghi chú (không bắt buộc)<input class="in" id="hrgc" maxlength="300" value="' + esc(b.ghiChu) + '" placeholder="Ví dụ: khách trả 1/3 sản phẩm, áo đã giặt" oninput="S.bag.ghiChu=this.value;hrKeep(S.bag)"></label></div>' +
+      '<div class="card stack"><h3 style="margin:0"><span class="stepno">05</span>Ảnh / video của kiện</h3><div id="hrmed">' + (hrMediaList(b.k, b) || '<div class="muted small">Chưa có tệp nào.</div>') + '</div></div>';
+  }
+  render('<div class="wrap stack" style="max-width:680px;padding-bottom:180px">' +
+    '<div class="row"><button type="button" class="iconbtn" aria-label="Quay lại" onclick="hrBack()">' + ICON.back + '</button>' +
+    '<div class="grow"><div class="eyebrow">Hàng hoàn</div><div class="title">Bóc kiện hoàn</div></div>' + (S.hrDem ? '<span class="chip ok">Đã bóc ' + S.hrDem + ' kiện</span>' : '') + '</div>' +
+    s1 + rest + '</div>' + hrViewerHtml() +
+    '<input type="file" id="vfile" accept="video/*" hidden onchange="gotVideoFile(this)">' +
+    '<input type="file" id="vcap" accept="video/*" capture="environment" hidden onchange="gotVideoFile(this)">' +
+    '<input type="file" id="hrpf" accept="image/*" capture="environment" hidden onchange="hrGotPhotos(this)">' +
+    (b ? '<div class="sticky"><div class="inner"><button type="button" class="btn pri block" id="hrgo" onclick="hrSave()">' + hrBtn(b) + '</button></div></div>' : '') +
+    nav('hr'));
+}
+function hrPhReq(b) { return !b.lines.length && b.rong ? '<span class="chip bad" style="margin-left:6px">Bắt buộc vì kiện rỗng</span>' : '<span class="chip soft" style="margin-left:6px">Nên chụp</span>'; }
+function hrRedraw() {
+  var b = S.bag; if (!b || b.kind !== 'hr' || S.view !== 'rbag') return;
+  if (b.job && b.job.size) b.videoSize = b.job.size;
+  hrKeep(b);
+  if ($('nbvid')) $('nbvid').innerHTML = vidBox(b);
+  if ($('hrlines')) $('hrlines').innerHTML = hrLinesHtml(b);
+  if ($('hrgph')) $('hrgph').innerHTML = hrGeneralPhotos(b);
+  if ($('hrphreq')) $('hrphreq').innerHTML = hrPhReq(b);
+  if ($('hrmed')) $('hrmed').innerHTML = hrMediaList(b.k, b) || '<div class="muted small">Chưa có tệp nào.</div>';
+  if ($('hrgo')) $('hrgo').innerHTML = hrBtn(b);
+}
+function hrBack() {
+  if (REC) return toast('Đang quay video, dừng quay trước nhé.', true);
+  S.view = 'hr'; S.hrFound = null; hrLoad();
+}
+function hrDrop() {
+  var b = S.bag; if (!b) return;
+  ask('Bỏ kiện ' + b.mvd + '? Video và ảnh đã chụp của kiện này sẽ bị xoá.', { ok: 'Bỏ kiện', danger: true }).then(function (ok) {
+    if (!ok || S.bag !== b) return;
+    if (REC) closeRecorder(true);
+    if (b.job) { vqDrop(b.job); b.job = null; }
+    VQ.jobs.filter(function (j) { return j.bagId === b.bagId; }).forEach(vqDrop);
+    store('gm_hr_' + b.kienId, null);
+    S.bag = null; S.hrFound = null; viewRBag();
+    call('hrCancel', { kienId: b.kienId }, { quiet: true, silent: true }).catch(function () {});
+    setTimeout(function () { var i = $('hrmvd'); if (i) i.focus(); }, 50);
+  });
+}
+function hrSave() {
+  var b = S.bag; if (!b || b.kind !== 'hr') return;
+  if (b.job && b.job.status === 'hold') return toast('Video bị gián đoạn: chọn "Giữ đoạn đã quay" hoặc "Quay lại từ đầu" trước.', true);
+  if (!b.videoId && !(b.job && b.job.keep)) return toast('Chưa có video bóc kiện.', true);
+  if (b.pend.length) return toast('Ảnh đang tải lên, chờ chút nhé.', true);
+  if (!b.lines.length && !b.rong) return toast('Chưa có sản phẩm nào. Nếu kiện không có gì, tích "Kiện rỗng".', true);
+  var thieu = b.lines.filter(function (l) { return l.tt !== 'ok' && !b.k.media.some(function (m) { return m.lineId === l.id; }); });
+  if (thieu.length) return toast('Chụp ảnh cho sản phẩm có vấn đề: ' + thieu.map(function (l) { return l.barcode; }).join(', '), true);
+  if (!b.lines.length && !b.k.media.some(function (m) { return m.kind === 'photo'; })) return toast('Kiện rỗng: chụp ít nhất 1 ảnh kiện nhé.', true);
+  var vid = b.videoId || '';
+  call('hrSave', { kienId: b.kienId, lines: b.lines, rong: b.rong, ghiChu: b.ghiChu, videoId: vid, videoPending: !vid && !!(b.job && b.job.keep) }, { text: 'Đang chốt kiện…' }).then(function (r) {
+    VQ.jobs.filter(function (j) { return j.bagId === b.bagId && !j.dead; }).forEach(function (j) {
+      if (vid && j.fileId === vid) return vqDrop(j);
+      if (!j.keep) return vqDrop(j);
+      j.saved = true; vqSave(j); vqKick();
+    });
+    store('gm_hr_' + b.kienId, null);
+    if (S.hr) { S.hr.list.unshift(r.kien); S.hr.drafts = (S.hr.drafts || []).filter(function (d) { return d.kienId !== b.kienId; }); }
+    S.bag = null; S.hrFound = null; S.hrDem = (S.hrDem || 0) + 1;
+    toast(r.sheetErr ? 'Đã chốt kiện ' + r.kien.mvd + ', nhưng CHƯA ghi được lên Sheet (quản trị bấm "Ghi lại"): ' + r.sheetErr
+      : 'Đã chốt kiện ' + r.kien.mvd + ', đã ghi lên Sheet ' + HR_SAN[r.kien.san] + '.' + (vid ? '' : ' Video đang tự tải tiếp.'), !!r.sheetErr);
+    viewRBag();
+    setTimeout(function () { var i = $('hrmvd'); if (i) i.focus(); }, 50);
+  });
+}
+
 
 boot();
 </script>

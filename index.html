@@ -656,7 +656,7 @@ function go(view, arg) {
   if (view === 'import') { S.importInfo = null; S.importAsked = false; S.pickSheet = null; return viewImport(); }
   if (view === 'users') return loadUsers();
   if (view === 'perms') return loadPerms();
-  if (view === 'hh') return loadHh(arg);
+  if (view === 'hh') { if (!hhAny()) { S.view = 'lots'; return loadLots(); } return loadHh(arg); }
 }
 
 /* ===================== ĐĂNG NHẬP ===================== */
@@ -2408,7 +2408,9 @@ function hhOnTab(k) {
   return S.view === 'hh' && (S.hhTab === k || (k === 'ton' && S.hhTab === 'log'));
 }
 function hhCanTab(x) { return [].concat(x.p).some(can); }
-function hhAny() { return HH_TABS.some(hhCanTab); }
+/* Kho GOD Tầng 2: tạm ẩn (06/12/2026). Máy chủ cũng chặn; muốn bật lại đổi thành true ở cả Js.html và Code.gs. */
+var KHO_T2_BAT = false;
+function hhAny() { return KHO_T2_BAT && HH_TABS.some(hhCanTab); }
 function hhTabsOk() { return HH_TABS.filter(hhCanTab); }
 function navHh(tab) { navOpen(false); hhGoTab(tab); }
 function hhNavBody() {

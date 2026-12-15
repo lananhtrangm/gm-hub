@@ -661,8 +661,7 @@ function boot() {
 
 function logoutLocal() { VQ.inited = false; VQ.jobs.forEach(function (j) { j.dead = true; }); VQ.jobs = []; vqBar(); if (S.user) store(lotsKey(), null); S.token = null; S.user = null; S.lots = []; S.lotCache = {}; store('godfbs_token', null); store('godfbs_user', null); viewLogin(); }
 function logout() {
-  if (vqBusy()) return ask('Còn video chưa tải xong lên Drive. Đăng xuất bây giờ video sẽ không gắn được vào bao.\n\nĐể app mở, có mạng, chờ dòng "Đang tải video" trên cùng biến mất rồi mới đăng xuất.', { ok: 'Đã hiểu' });
-  Promise.resolve(true).then(function (ok) {
+  (vqBusy() ? ask('Còn video chưa tải xong lên Drive.\n\nNên để app mở, có mạng, chờ dòng "Đang tải video" trên cùng biến mất rồi mới đăng xuất.\n\nNếu vẫn đăng xuất: video vẫn giữ trong máy này, ai đăng nhập lại trên máy này app sẽ tự tải tiếp.', { ok: 'Vẫn đăng xuất' }) : Promise.resolve(true)).then(function (ok) {
     if (!ok) return;
     call('logout', {}, { quiet: true, silent: true }).catch(function () {});
     logoutLocal();
@@ -1998,11 +1997,12 @@ function gotVideoFile(input) {
     .then(function (ok) {
       if (!ok || !S.bag) return;
       if (S.bag.job) { vqDrop(S.bag.job); S.bag.job = null; }
-      var job = vqNew(S.bag, (f.type || 'video/mp4').split(';')[0], true);   // video chọn từ máy: không chép vào bộ nhớ tạm (đã có trong thư viện ảnh)
-      job.parts.push(f); job.size = f.size; job.final = true; job.keep = true; job.status = 'up';
-      vqSave(job);
+      // 15/12: video chọn từ máy cũng lưu tạm trong app → lỡ tắt app / khoá máy giữa chừng, mở lại vẫn tải tiếp
+      var job = vqNew(S.bag, (f.type || 'video/mp4').split(';')[0], false);
+      job.final = true; job.keep = true; job.status = 'up';
       S.bag.job = job; S.bag.videoId = null;
-      bagRedraw(); vqKick();
+      vqAdd(job, f);
+      bagRedraw();
     });
 }
 
@@ -2140,7 +2140,12 @@ async function vqLoop() {
 async function vqStep(job, what) {
   if (what === 'link') {
     var r = await call('setBagVideo', { bagId: job.bagId, videoId: job.fileId }, { quiet: true, silent: true });
-    if (!job.dead) { vqDrop(job); if (r && r.ok && S.view === 'lot' && S.lotId === job.lotId && !editing()) loadLot(); }
+    if (!job.dead) {
+      vqDrop(job);
+      if (r && r.ok && S.view === 'lot' && S.lotId === job.lotId && !editing()) loadLot();
+      else if (/^R/.test(job.bagId || '') && S.view === 'hr' && !editing()) hrFetch();
+      if (r && r.ok === false && /^R/.test(job.bagId || '')) toast('Kiện ' + (job.baoNo || '') + ' đã có video khác, video vừa tải được bỏ.', true);
+    }
     return;
   }
   if (what === 'session') {
@@ -2222,8 +2227,9 @@ function vqInit() {
     list.forEach(function (rec) {
       if (VQ.jobs.some(function (j) { return j.id === rec.id; })) return;
       var job = Object.assign({ parts: [], err: '', fails: 0, directFails: 0 }, rec);
-      if (job.createdAt < old || (job.mem && !job.fileId) || (job.user && S.user && job.user !== S.user.username && !job.saved)) {
-        VQ.jobs.push(job); vqDrop(job); return;   // quá 7 ngày / video chọn từ máy mà chưa tải xong (chọn lại) / của người khác
+      // 15/12: KHÔNG bỏ video của người khác nữa (điện thoại dùng chung: người đăng nhập sau tải tiếp hộ, video vẫn gắn đúng kiện/bao)
+      if (job.createdAt < old || (job.mem && !job.fileId)) {
+        VQ.jobs.push(job); vqDrop(job); return;   // quá 7 ngày / video chọn từ máy (bản cũ, không lưu tạm) mà chưa tải xong
       }
       if (job.status === 'rec') { job.status = 'hold'; job.final = true; }   // app tắt khi đang quay
       VQ.jobs.push(job);
@@ -2272,6 +2278,8 @@ function vqText(j) {
 }
 function vqShow(job) {
   vqBar();
+  var hv = /^R/.test(job.bagId || '') && $('hrvq_' + job.bagId);   // kiện hoàn đã chốt đang tải lại video
+  if (hv) hv.innerHTML = hrVqText(job);
   if (!S.bag || S.bag.job !== job) return;
   var bar = $('vbar'), txt = $('vtxt');
   if (bar) bar.style.width = pct(job.sent, job.size) + '%';
@@ -3906,7 +3914,8 @@ function hrDrawList() {
     Object.keys(st.nv).sort(function (a, b) { return st.nv[b] - st.nv[a]; }).map(function (n) { return '<span class="chip soft">' + esc(n) + ' · ' + st.nv[n] + ' kiện</span>'; }).join('') + '</div></div>';
   if ($('hrstats')) $('hrstats').innerHTML = cards;
   var html = list.length ? list.map(hrCard).join('') : '<div class="card muted">Không có kiện hoàn nào trong khoảng này.</div>';
-  if ($('hrlist')) $('hrlist').innerHTML = '<div class="row between"><h3 style="margin:0">Kiện đã bóc (' + list.length + ')</h3></div>' + html;
+  if ($('hrlist')) $('hrlist').innerHTML = '<div class="row between"><h3 style="margin:0">Kiện đã bóc (' + list.length + ')</h3>' +
+    (function () { var n = list.filter(hrStuck).length; return n ? '<span class="chip bad">⚠️ ' + n + ' kiện chưa có video</span>' : ''; })() + '</div>' + html;
 }
 function hrCard(k) {
   var open = S.hrOpen === k.kienId, vd = hrVanDe(k);
@@ -3919,7 +3928,7 @@ function hrCard(k) {
     (k.sheetOk ? '' : '<span class="chip warn">Chưa lên Sheet</span>') + '</div></div>' +
     '<div class="small" style="text-align:left">' + sum + '</div>' +
     '<div class="muted small" style="text-align:left">' + esc(k.hoTen) + ' · ' + hrTime(k.doneAt || k.createdAt) + ' · ' +
-    (k.videoId === 'pending' ? 'video đang tải' : k.media.filter(function (m) { return m.kind === 'video'; }).length + ' video') + ', ' +
+    (hrStuck(k) ? '<span style="color:var(--bad)">⚠️ chưa có video</span>' : k.videoId === 'pending' ? 'video đang tải' : k.media.filter(function (m) { return m.kind === 'video'; }).length + ' video') + ', ' +
     k.media.filter(function (m) { return m.kind === 'photo'; }).length + ' ảnh' + (k.ghiChu ? ' · ' + esc(k.ghiChu) : '') + '</div></button>';
   if (!open) return '<div class="card hrcard">' + head + '</div>';
   return '<div class="card hrcard stack">' + head + hrLinesDone(k) + hrMediaList(k, null) + '</div>';
@@ -4003,7 +4012,8 @@ function hrMediaList(k, b) {
   }
   var exp = k.status === 'done' && hrExpired(k), lineName = {};
   (b ? b.lines : k.lines || []).forEach(function (l) { lineName[l.id] = l.tt === 'rong' ? 'Kiện rỗng' : l.barcode; });
-  if (!items.length && k.videoId !== 'pending') return '';
+  var noVid = !b && hrNoVideo(k);
+  if (!items.length && !noVid) return '';
   var rows = items.map(function (m) {
     var sub = m.pend ? 'Đang tải lên…' : m.job ? 'Đang tải lên Drive ' + pct(b.job.sent, b.job.size) + '% · ' + hrMB(m.size) :
       (m.size ? hrMB(m.size) + ' · ' : '') + (exp ? 'Đã tự xoá sau ' + ((S.hr && S.hr.keepDays) || 15) + ' ngày' : 'Đã lưu Google Drive') + (m.at ? ' · ' + hrTime(m.at) : '');
@@ -4018,8 +4028,47 @@ function hrMediaList(k, b) {
       '<div class="muted small">Người quay / tải lên: ' + esc(m.hoTen || m.user) + '</div></div>' +
       '<div class="row hrmbtns" style="gap:6px;flex:none">' + view + dl + del + '</div></div>';
   }).join('');
-  if (k.videoId === 'pending') rows = '<div class="hrm"><div class="hric">🎬</div><div class="grow"><div class="bold">Video bóc kiện</div><div class="muted small">⏳ Đang tải lên từ máy của ' + esc(k.hoTen) + '</div></div></div>' + rows;
+  if (noVid) rows = hrNoVideoRow(k, exp) + rows;
   return '<div class="hrmlist"><div class="row between"><div class="bold">Ảnh / video · ' + esc(k.mvd) + '</div><span class="muted small">' + items.length + ' tệp</span></div>' + rows + '</div>';
+}
+/* ---------- 15/12: kiện đã chốt mà video chưa lên Drive (kẹt "đang tải" / mất video) ---------- */
+function hrNoVideo(k) { return k.status === 'done' && (k.videoId === 'pending' || !(k.media || []).some(function (m) { return m.kind === 'video'; })); }
+function hrHrsSince(t) {   // số giờ từ lúc chốt (giờ Việt Nam)
+  var d = new Date(String(t || '').replace(' ', 'T') + '+07:00');
+  return isNaN(d) ? 0 : Math.max(0, (Date.now() - d.getTime()) / 36e5);
+}
+function hrStuck(k) { return hrNoVideo(k) && (k.videoId !== 'pending' || hrHrsSince(k.doneAt || k.createdAt) >= 1); }
+function hrLocalJob(kid) { return VQ.jobs.filter(function (j) { return !j.dead && j.bagId === kid && !j.fileId; })[0]; }
+function hrVqText(j) {
+  return j.err ? '⚠️ ' + esc(j.err) + ' · video vẫn lưu trong máy này, tự thử lại.' : '⏳ Máy này đang tải video lên Drive ' + pct(j.sent, j.size) + '% · ' + hrMB(j.size);
+}
+function hrNoVideoRow(k, exp) {
+  var j = hrLocalJob(k.kienId), h = hrHrsSince(k.doneAt || k.createdAt), txt;
+  if (j) txt = hrVqText(j);
+  else if (k.videoId === 'pending' && !hrStuck(k)) txt = '⏳ Đang tải lên từ máy của ' + esc(k.hoTen);
+  else txt = '<span style="color:var(--bad)">⚠️ ' + (k.videoId === 'pending' ? 'Video chưa lên Drive sau ' + (h >= 48 ? Math.floor(h / 24) + ' ngày' : Math.floor(h) + ' giờ') +
+    '. Nhờ ' + esc(k.hoTen) + ' mở GM Hub trên điện thoại đã quay (có mạng) để app tải tiếp. Nếu video đã mất, tải video lên lại từ máy.' : 'Kiện chưa có video bóc kiện.') + '</span>';
+  var btn = !j && !exp && (can('hrBoc') || can('hrQuanLy')) ? '<button type="button" class="btn sm" onclick="hrReupVideo(\'' + esc(k.kienId) + '\')">Tải video lên</button>' : '';
+  return '<div class="hrm"><div class="hric">🎬</div><div class="grow" style="min-width:0"><div class="bold">Video bóc kiện</div>' +
+    '<div class="muted small" id="hrvq_' + esc(k.kienId) + '">' + txt + '</div></div><div class="row hrmbtns" style="gap:6px;flex:none">' + btn + '</div></div>';
+}
+function hrReupVideo(kid) {
+  var k = hrFindK(kid).k; if (!k) return;
+  var inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'video/*'; inp.hidden = true;
+  inp.onchange = function () {
+    var f = inp.files && inp.files[0]; inp.remove();
+    if (!f) return;
+    (f.size <= 600 * 1048576 ? Promise.resolve(true) : ask('Video khá nặng (' + (f.size / 1048576).toFixed(0) + ' MB), tải lên sẽ lâu. Tiếp tục?')).then(function (ok) {
+      if (!ok) return;
+      var job = vqNew({ bagId: k.kienId, baoNo: k.mvd }, (f.type || 'video/mp4').split(';')[0], false);
+      job.final = true; job.keep = true; job.status = 'up';
+      vqAdd(job, f);
+      toast('Đang tải video kiện ' + k.mvd + ' lên Drive. Để app mở, có mạng tới khi xong nhé.');
+      hrDrawList();
+    });
+  };
+  document.body.appendChild(inp); inp.click();
 }
 function hrFindK(kid) {
   var b = S.bag && S.bag.kind === 'hr' && S.bag.kienId === kid ? S.bag : null;
